@@ -116,9 +116,13 @@ export function createContentGeneratorConfig(
       config.getModel() ||
       process.env['BEDROCK_MODEL'] ||
       process.env['QWEN_MODEL'] ||
-      'qwen.qwen3-coder-30b-a3b-v1:0'; // Default to Qwen3-Coder-30B
+      'qwen.qwen3-coder-480b-a35b-v1:0'; // Default to Qwen3-Coder-30B
 
-    return newContentGeneratorConfig;
+    return {
+      ...newContentGeneratorConfig,
+      model:
+        newContentGeneratorConfig?.model || 'qwen.qwen3-coder-480b-a35b-v1:0',
+    };
   }
 
   return {
